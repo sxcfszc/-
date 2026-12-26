@@ -1,0 +1,11 @@
+--- a/scripts/check-kabuscope.cjs
++++ b/scripts/check-kabuscope.cjs
+@@ -24,7 +24,7 @@
+ // Exercise the actual receiving dialog and worker against an isolated, in-memory D1 adapter.
+ const sample={code:'235A',name:'テスト工業',score:84,day:'2025-07-01',price:2000,why:'PERは同業比40%低い。',risk:'利益が急伸。次期決算を確認'}
+ const payload=process.argv[2]?fs.readFileSync(process.argv[2],'utf8'):Buffer.from(JSON.stringify([sample,{...sample,code:'3456'}])).toString('base64url')
+-const ui=html.slice(html.indexOf('function kabuContext('),html.lastIndexOf('fitList();startViews()'))
++const ui=html.slice(html.indexOf('function kabuContext('),html.indexOf('const standalone=',html.indexOf('function kabuContext(')))
+ class Element {
+  constructor(){this.children=[];this.dataset={}}
+  append(...xs){this.children.push(...xs)}
